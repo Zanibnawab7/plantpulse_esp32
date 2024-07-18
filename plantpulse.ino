@@ -11,6 +11,13 @@
 #include <ArduinoJson.h>
 #include <NTPClient.h>
 
+#define DO_PIN 13
+#define DHT_SENSOR_PIN 26
+#define DHT_SENSOR_TYPE DHT11
+const int ledPin = 2;
+const int moisturePin = A0;
+
+
 void setup() {
 }
 void loop() {
