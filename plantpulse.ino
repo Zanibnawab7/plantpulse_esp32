@@ -17,6 +17,14 @@
 const int ledPin = 2;
 const int moisturePin = A0;
 
+// Define relay pins
+const int relay1Pin = 17;
+const int relay2Pin = 5;
+const int relay3Pin = 18;
+const int relay4Pin = 19;
+const int relay5Pin = 16;
+const int relay6Pin = 4;
+
 
 void setup() {
 }
