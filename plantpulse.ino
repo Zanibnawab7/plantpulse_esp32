@@ -25,6 +25,12 @@ const int relay4Pin = 19;
 const int relay5Pin = 16;
 const int relay6Pin = 4;
 
+// Define servo pin
+int servopin = 12;
+
+DHT dht_sensor(DHT_SENSOR_PIN, DHT_SENSOR_TYPE);
+Servo myservo;
+
 
 void setup() {
 }
