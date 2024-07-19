@@ -31,6 +31,18 @@ int servopin = 12;
 DHT dht_sensor(DHT_SENSOR_PIN, DHT_SENSOR_TYPE);
 Servo myservo;
 
+#include "addons/TokenHelper.h"
+#include "addons/RTDBHelper.h"
+
+#include "secrets.h"
+
+WiFiClient client;
+HTTPClient http;
+
+FirebaseData fbdo;
+FirebaseAuth auth;
+FirebaseConfig config;
+
 
 void setup() {
 }
