@@ -48,6 +48,15 @@ unsigned long lcdPrevMillis = 0;
 const unsigned long lcdInterval = 1000;
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 
+String ldrgo = "";
+String servoangle = "";
+float tempUp;
+float tempDown;
+int humidUp;
+int humidDown;
+int moistureUp;
+int moistureDown;
+
 
 void setup() {
 }
