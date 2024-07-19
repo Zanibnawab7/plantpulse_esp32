@@ -43,6 +43,11 @@ FirebaseData fbdo;
 FirebaseAuth auth;
 FirebaseConfig config;
 
+unsigned long sendDataPrevMillis = 0;
+unsigned long lcdPrevMillis = 0;
+const unsigned long lcdInterval = 1000;
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
 
 void setup() {
 }
