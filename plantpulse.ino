@@ -57,6 +57,10 @@ int humidDown;
 int moistureUp;
 int moistureDown;
 
+// NTP Client to get time
+WiFiUDP ntpUDP;
+NTPClient timeClient(ntpUDP, "pool.ntp.org", 0, 60000); // Update every minute
+
 
 void setup() {
 }
