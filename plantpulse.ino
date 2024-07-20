@@ -79,6 +79,20 @@ void connectToWiFi() {
       lcd.print("PLANT PULSE");
     }
 
+    if (WiFi.status() == WL_CONNECTED) {
+      connected = true;
+    } else {
+      attempt++;
+      lcd.clear();
+      lcd.setCursor(0, 0);
+      lcd.print("Failed to connect");
+      lcd.setCursor(0, 1);
+      lcd.print("Retrying...");
+      delay(2000); // Delay before retrying
+    }
+  }
+
+
 void setup() {
 }
 void loop() {
