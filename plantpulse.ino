@@ -61,6 +61,23 @@ int moistureDown;
 WiFiUDP ntpUDP;
 NTPClient timeClient(ntpUDP, "pool.ntp.org", 0, 60000); // Update every minute
 
+void connectToWiFi() {
+  int attempt = 0;
+  bool connected = false;
+
+  while (attempt < 3 && !connected) {
+    Serial.print("Connecting to Wi-Fi");
+    digitalWrite(ledPin, LOW); // Turn on blue LED when attempting to connect
+
+    WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+
+    while (WiFi.status() != WL_CONNECTED) {
+      delay(500);
+      Serial.print(".");
+      lcd.clear();
+      lcd.setCursor(2, 0);
+      lcd.print("PLANT PULSE");
+    }
 
 void setup() {
 }
