@@ -110,6 +110,15 @@ void connectToWiFi() {
     Firebase.begin(&config, &auth);
     Firebase.reconnectWiFi(true);
 
+  } else {
+    Serial.println("Failed to connect to Wi-Fi after 3 attempts");
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("Wi-Fi failed");
+    lcd.setCursor(0, 1);
+    lcd.print("Check connection");
+  }
+}
 
 void setup() {
 }
