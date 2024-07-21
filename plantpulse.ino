@@ -92,6 +92,24 @@ void connectToWiFi() {
     }
   }
 
+  if (connected) {
+    digitalWrite(ledPin, HIGH); // Turn off blue LED when connected
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("Connected to");
+    lcd.setCursor(0, 1);
+    lcd.print("Wi-Fi");
+    Serial.print("Connected with IP: ");
+    Serial.println(WiFi.localIP());
+    // Set Firebase config
+    config.api_key = API_KEY;
+    auth.user.email = USER_EMAIL;
+    auth.user.password = USER_PASSWORD;
+    config.database_url = DATABASE_URL;
+    config.token_status_callback = tokenStatusCallback; // Set up a token
+    Firebase.begin(&config, &auth);
+    Firebase.reconnectWiFi(true);
+
 
 void setup() {
 }
