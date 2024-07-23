@@ -120,6 +120,25 @@ void connectToWiFi() {
   }
 }
 
+void sendDataToFirebase(float temperature, float humidity, int ldrValue, int moistureValue, int targetAngle) {
+  if (Firebase.ready()) {
+    // Temperature
+    if (Firebase.RTDB.setFloat(&fbdo, "DHT_11/Temperature", temperature))
+      Serial.println("Temperature sent to Firebase");
+    else {
+      Serial.println("Failed to send Temperature to Firebase");
+      Serial.println("REASON: " + fbdo.errorReason());
+    }
+
+    // Humidity
+    if (Firebase.RTDB.setFloat(&fbdo, "DHT_11/Humidity", humidity))
+      Serial.println("Humidity sent to Firebase");
+    else {
+      Serial.println("Failed to send Humidity to Firebase");
+      Serial.println("REASON: " + fbdo.errorReason());
+    }
+
+
 void setup() {
 }
 void loop() {
