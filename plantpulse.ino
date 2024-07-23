@@ -154,6 +154,16 @@ void sendDataToFirebase(float temperature, float humidity, int ldrValue, int moi
       Serial.println("REASON: " + fbdo.errorReason());
     }
 
+    // Servo
+    if (Firebase.RTDB.setInt(&fbdo, "ServoAngle", targetAngle))
+      Serial.println("Servo Angle sent to Firebase");
+    else {
+      Serial.println("Failed to send Servo Angle to Firebase");
+      Serial.println("REASON: " + fbdo.errorReason());
+    }
+  }
+}
+
 
 void setup() {
 }
