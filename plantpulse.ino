@@ -138,6 +138,22 @@ void sendDataToFirebase(float temperature, float humidity, int ldrValue, int moi
       Serial.println("REASON: " + fbdo.errorReason());
     }
 
+    // LDR
+    if (Firebase.RTDB.setString(&fbdo, "LDR", ldrValue == HIGH ? "dark" : "light"))
+      Serial.println("LDR Value sent to Firebase");
+    else {
+      Serial.println("Failed to send LDR Value to Firebase");
+      Serial.println("REASON: " + fbdo.errorReason());
+    }
+
+    // Moisture
+    if (Firebase.RTDB.setInt(&fbdo, "Moisture", moistureValue))
+      Serial.println("Moisture Value sent to Firebase");
+    else {
+      Serial.println("Failed to send Moisture Value to Firebase");
+      Serial.println("REASON: " + fbdo.errorReason());
+    }
+
 
 void setup() {
 }
