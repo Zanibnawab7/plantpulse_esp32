@@ -178,6 +178,26 @@ void sendDataToGoogleSheets(float temperature, float humidity, int ldrValue, int
   Serial.println("Data to send to Google Sheets:");
   Serial.println(data);
 
+  // Send HTTP POST requesthttps://script.google.com/macros/s/AKfycbycC5VIBrR9B1PB5DcKRV-dITsII0Wkhe3XJsuquw/dev
+
+  http.begin("https://script.google.com/macros/s/AKfycbyiennQmeTVUfRpn4wpcM-jc8cVfgNMs0s74LA3H4vEoeYouNs2EUMXakhR0NjJi4Y/exec");
+  http.addHeader("Content-Type", "application/json");
+
+  int httpResponseCode = http.POST(data);
+
+  if (httpResponseCode > 0) {
+    String response = http.getString();
+    Serial.print("Google Sheets HTTP Response code: ");
+    Serial.println(httpResponseCode);
+    Serial.print("Response: ");
+    Serial.println(response);
+  } else {
+    Serial.print("Error sending data to Google Sheets. HTTP Error code: ");
+    Serial.println(httpResponseCode);
+  }
+
+  http.end();
+}
 
 void setup() {
 }
