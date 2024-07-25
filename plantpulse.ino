@@ -164,6 +164,20 @@ void sendDataToFirebase(float temperature, float humidity, int ldrValue, int moi
   }
 }
 
+void sendDataToGoogleSheets(float temperature, float humidity, int ldrValue, int moistureValue, String currentTime, String currentDate) {
+  // Prepare data to send
+  String ldrStatus = (ldrValue == HIGH ? "dark" : "light");
+  String data = "{\"values\": [[\"" +
+                currentDate + "\",\"" + // Add current date to the data
+                currentTime + "\"," + // Add current time to the data
+                String(temperature) + "," +
+                String(humidity) + ",\"" +
+                ldrStatus + "\"," +
+                String(moistureValue) + "]]}";
+
+  Serial.println("Data to send to Google Sheets:");
+  Serial.println(data);
+
 
 void setup() {
 }
