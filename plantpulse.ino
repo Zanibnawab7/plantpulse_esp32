@@ -232,6 +232,13 @@ void setup() {
   digitalWrite(relay5Pin, HIGH);
   digitalWrite(relay6Pin, HIGH);
 
+  if (!LittleFS.begin(true)) {
+    Serial.println("LittleFS initialization failed!");
+    return;
+  }
+
+  connectToWiFi();
+
 
 void loop() {
 }
