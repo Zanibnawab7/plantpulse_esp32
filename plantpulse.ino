@@ -199,7 +199,26 @@ void sendDataToGoogleSheets(float temperature, float humidity, int ldrValue, int
   http.end();
 }
 
+
+
+
+
+
 void setup() {
-}
+  dht_sensor.begin();
+  myservo.attach(servopin);
+
+  Serial.begin(115200);
+
+  lcd.init();
+  lcd.backlight();
+  lcd.clear();
+  lcd.setCursor(2, 0);
+  lcd.print("PLANT PULSE"); // Initial display on LCD
+
+  pinMode(ledPin, OUTPUT);
+  digitalWrite(ledPin, LOW); // Initialize blue LED off
+
+
 void loop() {
 }
