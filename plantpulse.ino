@@ -240,5 +240,11 @@ void setup() {
   connectToWiFi();
 
 
+
+  // Initialize NTP client
+  timeClient.begin();
+  timeClient.setTimeOffset(5 * 3600); // Set offset for Pakistan Standard Time (UTC+5)
+}
+
 void loop() {
 }
