@@ -246,5 +246,26 @@ void setup() {
   timeClient.setTimeOffset(5 * 3600); // Set offset for Pakistan Standard Time (UTC+5)
 }
 
+String getFormattedDate() {
+  // Get the epoch time from the NTP client
+  unsigned long epochTime = timeClient.getEpochTime();
+
+
+
+  // Convert epoch time to tm structure
+  struct tm *ptm = gmtime((time_t *)&epochTime);
+
+  // Format date as YYYY-MM-DD
+  char dateBuffer[11];
+  sprintf(dateBuffer, "%04d-%02d-%02d", ptm->tm_year + 1900, ptm->tm_mon + 1, ptm->tm_mday);
+
+  return String(dateBuffer);
+}
+
+
+
+
+
+
 void loop() {
 }
