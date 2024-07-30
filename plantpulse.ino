@@ -266,6 +266,22 @@ String getFormattedDate() {
 
 
 
-
 void loop() {
+  float temperature = dht_sensor.readTemperature();
+  float humidity = dht_sensor.readHumidity();
+
+  int ldrValue = digitalRead(DO_PIN);
+  int sensor_analog = analogRead(moisturePin);
+  int moistureValue = (100 - ((sensor_analog / 4095.00) * 100));
+
+  Serial.print("Temperature: ");
+  Serial.println(temperature);
+  Serial.print("Humidity: ");
+  Serial.println(humidity);
+  Serial.print("LDR Value: ");
+  Serial.println(ldrValue == HIGH ? "dark" : "light");
+  Serial.print("Moisture Value: ");
+  Serial.println(moistureValue);
+
+
 }
