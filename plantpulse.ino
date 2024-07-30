@@ -284,4 +284,28 @@ void loop() {
   Serial.println(moistureValue);
 
 
+if (isnan(temperature) || isnan(humidity)) {
+    Serial.println("Failed to read from DHT sensor!");
+    return;
+  }
+
+  // Update the NTP client to get the current time
+  timeClient.update();
+
+  // Get the current time as a formatted string
+  String formattedTime = timeClient.getFormattedTime();
+  String formattedDate = getFormattedDate();
+  Serial.print("Current Date: ");
+  Serial.println(formattedDate);
+  Serial.print("Current Time: ");
+  Serial.println(formattedTime);
+
+  // Send data to Google Sheets, including the current date and time
+  sendDataToGoogleSheets(temperature, humidity, ldrValue, moistureValue, formattedTime, formattedDate);
+
+
+
+  delay(2000); // Adjust delay based on how often you want to send data
+
+
 }
