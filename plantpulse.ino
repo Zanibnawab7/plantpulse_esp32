@@ -307,5 +307,22 @@ if (isnan(temperature) || isnan(humidity)) {
 
   delay(2000); // Adjust delay based on how often you want to send data
 
+  if (Firebase.ready() && (millis() - sendDataPrevMillis > 5000 || sendDataPrevMillis == 0)) {
+    sendDataPrevMillis = millis();
 
+    // Fetch control values from Firebase
+    if (Firebase.RTDB.getFloat(&fbdo, "tempup")) {
+      tempUp = fbdo.floatData();
+      Serial.println("Temperature Up: " + String(tempUp));
+    } else {
+      Serial.println("Failed to fetch tempup: " + fbdo.errorReason());
+    }
+
+    if (Firebase.RTDB.getFloat(&fbdo, "tempdown")) {
+      tempDown = fbdo.floatData();
+      Serial.println("Temperature Down: " + String(tempDown));
+    } else {
+      Serial.println("Failed to fetch tempdown: " + fbdo.errorReason());
+    }
+  }
 }
