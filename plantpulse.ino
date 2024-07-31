@@ -352,5 +352,14 @@ if (isnan(temperature) || isnan(humidity)) {
     } else {
       Serial.println("Failed to fetch moisturedown: " + fbdo.errorReason());
     }
+
+    if (Firebase.RTDB.getString(&fbdo, "servo")) {
+      servoangle = fbdo.stringData();
+      Serial.println("servo : " + servoangle);
+    } else {
+      Serial.println("Failed to fetch servo: " + fbdo.errorReason());
+    }
+
+
   }
 }
