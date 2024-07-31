@@ -324,5 +324,19 @@ if (isnan(temperature) || isnan(humidity)) {
     } else {
       Serial.println("Failed to fetch tempdown: " + fbdo.errorReason());
     }
+
+    if (Firebase.RTDB.getInt(&fbdo, "humidup")) {
+      humidUp = fbdo.intData();
+      Serial.println("Humidity Up: " + String(humidUp));
+    } else {
+      Serial.println("Failed to fetch humidup: " + fbdo.errorReason());
+    }
+
+    if (Firebase.RTDB.getInt(&fbdo, "humiddown")) {
+      humidDown = fbdo.intData();
+      Serial.println("Humidity Down: " + String(humidDown));
+    } else {
+      Serial.println("Failed to fetch humiddown: " + fbdo.errorReason());
+    }
   }
 }
