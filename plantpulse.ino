@@ -361,5 +361,26 @@ if (isnan(temperature) || isnan(humidity)) {
     }
 
 
+
+
+    // Save control values to a file
+    File configFile = LittleFS.open("/config.txt", "w");
+    if (configFile) {
+      configFile.println("tempUp=" + String(tempUp));
+      configFile.println("tempDown=" + String(tempDown));
+      configFile.println("humidUp=" + String(humidUp));
+      configFile.println("humidDown=" + String(humidDown));
+      configFile.println("moistureUp=" + String(moistureUp));
+      configFile.println("moistureDown=" + String(moistureDown));
+      configFile.close();
+    } else {
+      Serial.println("Failed to open config file for writing");
+    }
+
+
+
+
+
+
   }
 }
