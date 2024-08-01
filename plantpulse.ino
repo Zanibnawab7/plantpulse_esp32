@@ -418,5 +418,18 @@ if (isnan(temperature) || isnan(humidity)) {
 
     }
 
+
+
+
+
+
+    if (ldrValue == HIGH) {
+      digitalWrite(relay4Pin, LOW);
+      Serial.println("LDR Value: Dark");
+    } else if (ldrValue == LOW) {
+      Serial.println("LDR Value: Light");
+      digitalWrite(relay4Pin, HIGH);
+    }
+
   }
 }
