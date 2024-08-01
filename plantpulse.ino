@@ -398,5 +398,25 @@ if (isnan(temperature) || isnan(humidity)) {
       digitalWrite(relay6Pin, LOW); // Turn Relay 6 ON
     }
 
+
+    int targetAngle = 0;
+    // Control Relay 3 and Servo based on humidity
+    if (humidity > humidUp) {
+    if (temperature >= tempUp) {
+        digitalWrite(relay3Pin, LOW); // Turn Relay 3 ON
+        myservo.write(120);
+        targetAngle = 120;
+        Serial.print("servoservoangle: ");
+        Serial.println("120");
+      }
+    } else if (humidity < humidUp) {
+      digitalWrite(relay3Pin, HIGH); // Turn Relay 3 OFF
+      myservo.write(0);
+      targetAngle = 0;
+      Serial.print("servoservoangle: ");
+      Serial.println("0");
+
+    }
+
   }
 }
