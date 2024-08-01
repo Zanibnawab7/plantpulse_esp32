@@ -431,5 +431,15 @@ if (isnan(temperature) || isnan(humidity)) {
       digitalWrite(relay4Pin, HIGH);
     }
 
+
+    if (moistureValue <= moistureDown) {
+      digitalWrite(relay5Pin, LOW);
+    } else if (moistureValue >= moistureUp) {
+      digitalWrite(relay5Pin, HIGH);
+
+    }
+
+
+    if (millis() - sendDataPrevMillis >= 30000) { // Every minute
   }
 }
