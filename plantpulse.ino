@@ -382,5 +382,21 @@ if (isnan(temperature) || isnan(humidity)) {
 
 
 
+    // Control logic based on sensor readings and Firebase control values
+    if (temperature >= tempUp) {
+      digitalWrite(relay1Pin, HIGH);
+      digitalWrite(relay2Pin, HIGH);
+    } else if (temperature <= tempDown) {
+      digitalWrite(relay1Pin, LOW);
+      digitalWrite(relay2Pin, LOW);
+    }
+
+    // Control Relay 6 based on humidity
+    if (humidity >= humidUp) {
+      digitalWrite(relay6Pin, HIGH); // Turn Relay 6 OFF
+    } else if (humidity <= humidDown) {
+      digitalWrite(relay6Pin, LOW); // Turn Relay 6 ON
+    }
+
   }
 }
