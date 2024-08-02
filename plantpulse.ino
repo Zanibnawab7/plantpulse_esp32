@@ -474,4 +474,6 @@ if (isnan(temperature) || isnan(humidity)) {
     return;
   }
 
+
+  delay(100);
 }
