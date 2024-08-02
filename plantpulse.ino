@@ -441,5 +441,30 @@ if (isnan(temperature) || isnan(humidity)) {
 
 
     if (millis() - sendDataPrevMillis >= 30000) { // Every minute
+
+      sendDataToGoogleSheets(temperature, humidity, ldrValue, moistureValue, formattedTime, formattedDate);
+      sendDataPrevMillis = millis();
+    }
+
+    sendDataToFirebase(temperature, humidity, ldrValue, moistureValue, targetAngle);
+
+
+
+    // Update LCD display every second
+    if (millis() - lcdPrevMillis >= lcdInterval) {
+      lcdPrevMillis = millis();
+      lcd.setCursor(0, 0);
+      lcd.print("T: ");
+      lcd.print(temperature);
+      lcd.print("C M:");
+      lcd.print(moistureValue);
+      lcd.setCursor(0, 1);
+      lcd.print("H: ");
+      lcd.print(humidity);
+      lcd.print("%");
+      lcd.print(" LDR:");
+      lcd.print(ldrValue == HIGH ? "D" : "L");
+    }
   }
+
 }
