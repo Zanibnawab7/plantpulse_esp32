@@ -466,5 +466,12 @@ if (isnan(temperature) || isnan(humidity)) {
       lcd.print(ldrValue == HIGH ? "D" : "L");
     }
   }
+  if (WiFi.status() != WL_CONNECTED) {
+    Serial.println("Reconnecting to Wi-Fi...");
+    connectToWiFi(); // Reconnect if not connected
+    delay(10000); // Wait before trying again
+
+    return;
+  }
 
 }
